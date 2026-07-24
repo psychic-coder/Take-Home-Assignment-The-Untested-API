@@ -1,5 +1,6 @@
 const VALID_STATUSES = ['todo', 'in_progress', 'done'];
 const VALID_PRIORITIES = ['low', 'medium', 'high'];
+const MAX_ASSIGNEE_LENGTH = 100;
 
 const validateCreateTask = (body) => {
   if (!body.title || typeof body.title !== 'string' || body.title.trim() === '') {
@@ -33,4 +34,17 @@ const validateUpdateTask = (body) => {
   return null;
 };
 
-module.exports = { validateCreateTask, validateUpdateTask };
+const validateAssign = (body) => {
+  if (body.assignee === undefined) {
+    return 'assignee is required';
+  }
+  if (typeof body.assignee !== 'string' || body.assignee.trim() === '') {
+    return 'assignee must be a non-empty string';
+  }
+  if (body.assignee.trim().length > MAX_ASSIGNEE_LENGTH) {
+    return `assignee must be ${MAX_ASSIGNEE_LENGTH} characters or fewer`;
+  }
+  return null;
+};
+
+module.exports = { validateCreateTask, validateUpdateTask, validateAssign };
